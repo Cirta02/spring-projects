@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <bean id="c" class="com.ecoalis.model.Collaborateur" scope="prototype">
+        <property name="nom" value="SAADA"/>
+        <property name="prenom" value="Cirta"/>
+    </bean>
+
+    <bean id="p" class="com.ecoalis.model.Periode" scope="prototype">
+        <property name="dateDebut" value="2026-01-01"/>
+        <property name="nbJours" value="10"/>
+    </bean>
+
+    <bean id="demandeConge" class="com.ecoalis.model.DemandeConge" scope="prototype">
+        <property name="collaborateur" ref="c"/>
+        <property name="periode" ref="p"/>
+    </bean>
+
+    <bean id="demandeCongeSansModificateurs" class="com.ecoalis.model.DemandeCongeSansModificateurs">
+        <constructor-arg ref="c"/>
+        <constructor-arg ref="p"/>
+
+
+    </bean>
+</beans>

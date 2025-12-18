@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans
+        http://www.springframework.org/schema/beans/spring-beans.xsd
+        http://www.springframework.org/schema/context
+        http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <!-- Active le traitement des annotations @Autowired -->
+    <context:annotation-config />
+
+    <!-- Collaborateurs -->
+    <bean id="c" class="com.ecoalis.model.Collaborateur"/>
+    <bean id="c2" class="com.ecoalis.model.Collaborateur"/>
+
+    <!-- Période -->
+    <bean id="p" class="com.ecoalis.model.Periode"/>
+
+    <!-- Beans demandeConge et demandeCongeSansModificateurs -->
+    <bean id="demandeConge" class="com.ecoalis.model.DemandeConge"/>
+    <bean id="demandeCongeSansModificateurs" class="com.ecoalis.model.DemandeCongeSansModificateurs"/>
+</beans>
